@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Panel Admin PUPR-CK Aceh Tamiang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/admin.css?v=20261112">
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="agency-mini">Dinas PUPR - Cipta Karya<br>Kabupaten Aceh Tamiang</div>
+      <div class="sys-mini">Panel Admin</div>
+    </div>
+
+    <nav class="side-nav">
+      <div class="nav-label">Menu Utama</div>
+
+      <a class="nav-item active" href="dashboard.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Dashboard
+      </a>
+
+      <a class="nav-item" href="aset.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        Data Aset
+      </a>
+
+      <a class="nav-item" href="pengguna.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Data Pengguna
+      </a>
+
+      <div class="nav-label">Lainnya</div>
+      <a class="nav-item" href="../public/index.html" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Lihat Situs Publik
+      </a>
+    </nav>
+
+    <div class="side-foot">
+      <a class="nav-item logout" href="login.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log Out
+      </a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="crumb">Menu Utama / Dashboard</div>
+        <h2>Dashboard</h2>
+      </div>
+      <div class="user-chip">
+        <div><div>Admin</div></div>
+        <div class="avatar">A</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- KARTU RINGKASAN -->
+      <div class="stat-grid">
+        <div class="stat-card stat-total">
+          <div class="stat-label">Total Aset</div>
+          <div class="stat-value" id="statTotalAset">0</div>
+          <div class="stat-sub">Seluruh infrastruktur tercatat</div>
+        </div>
+
+        <div class="stat-card stat-ringan">
+          <div class="stat-label">Rusak Ringan</div>
+          <div class="stat-value" id="statRingan">0</div>
+          <div class="stat-sub">Setelah banjir</div>
+        </div>
+
+        <div class="stat-card stat-sedang">
+          <div class="stat-label">Rusak Sedang</div>
+          <div class="stat-value" id="statSedang">0</div>
+          <div class="stat-sub">Setelah banjir</div>
+        </div>
+
+        <div class="stat-card stat-berat">
+          <div class="stat-label">Rusak Berat</div>
+          <div class="stat-value" id="statBerat">0</div>
+          <div class="stat-sub">Setelah banjir</div>
+        </div>
+      </div>
+
+      <!-- BARIS CHART -->
+      <div class="chart-grid dashboard-chart-grid">
+
+        <!-- DONUT -->
+        <div class="panel-block">
+          <div class="panel-head">
+            <div>
+              <h3>Distribusi Tingkat Kerusakan</h3>
+              <p class="panel-desc">Kondisi aset setelah banjir</p>
+            </div>
+            <span id="chartKondisiTotal">0 data</span>
+          </div>
+          <div class="chart-body donut-body" id="chartKondisiBody"></div>
+        </div>
+
+        <!-- JENIS INFRASTRUKTUR -->
+        <div class="panel-block">
+          <div class="panel-head">
+            <div>
+              <h3>Jenis Infrastruktur Terbanyak Rusak</h3>
+              <p class="panel-desc">Jumlah aset terdampak kerusakan pasca banjir</p>
+            </div>
+          </div>
+          <div class="chart-body" id="chartJenisBody"></div>
+        </div>
+      </div>
+
+      <!-- GRAFIK KECAMATAN -->
+      <div class="panel-block">
+        <div class="panel-head">
+          <div>
+            <h3>Kerusakan Aset Berdasarkan Kecamatan</h3>
+            <p class="panel-desc">Jumlah aset yang mengalami kerusakan berdasarkan kecamatan setelah banjir</p>
+          </div>
+          <span id="chartKecamatanTotal">0 kecamatan</span>
+        </div>
+        <div class="line-chart-wrap" id="chartKecamatanBody"></div>
+      </div>
+
+      <!-- DATA TERBARU -->
+      <div class="panel-block">
+        <div class="panel-head">
+          <div>
+            <h3>Data Aset Terbaru</h3>
+            <p class="panel-desc">10 data terakhir ditambahkan</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Barang</th>
+                <th>Lokasi</th>
+                <th>Kondisi Sebelum</th>
+                <th>Kondisi Setelah</th>
+              </tr>
+            </thead>
+            <tbody id="tabelTerbaru"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/auth-guard.js"></script>
+<script src="../assets/js/dashboard.js?v=20261112"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Kerusakan — SIKARYA Pasca Banjir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/public.css">
+</head>
+<body>
+
+  <nav class="pub-nav">
+    <div class="wrap">
+      <div class="pub-brand">
+        <div class="mark">
+          <img src="../assets/gambar/logo.jpg" alt="Logo Dinas PUPR">
+        </div>
+        <div>
+          <div class="agency-mini">Cipta Karya &middot; Aceh Tamiang</div>
+          <div class="sys-mini">Sistem Informasi Kerusakan Infrastruktur Cipta Karya Aceh Tamiang Pasca Banjir</div>
+        </div>
+      </div>
+      <div class="pub-links">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Tentang</a>
+        <a class="active" href="kerusakan.html">Data Kerusakan
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-top">
+    <div class="wrap">
+      <div class="hero-badge">
+        <span class="dot-icon">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        Data Terbuka
+      </div>
+      <h1>Data Kerusakan Infrastruktur</h1>
+      <p class="lede">Cari atau saring data berdasarkan nama/jenis infrastruktur, lokasi, maupun tingkat kerusakan.</p>
+    </div>
+  </div>
+
+  <section id="kerusakan">
+    <div class="wrap">
+      <div class="filter-bar">
+        <div class="filter-field grow">
+          <label for="fSearch">Cari nama / lokasi</label>
+          <input type="text" id="fSearch" placeholder="Contoh: Saluran Drainase, Rabat Beton, Kec. Karang Baru...">
+        </div>
+        <div class="filter-field">
+          <label for="fJenis">Jenis Infrastruktur</label>
+          <select id="fJenis"><option value="">Semua Jenis</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="fKondisi">Tingkat Kerusakan</label>
+          <select id="fKondisi">
+            <option value="">Semua Kondisi</option>
+            <option value="Rusak Ringan">Rusak Ringan</option>
+            <option value="Rusak Sedang">Rusak Sedang</option>
+            <option value="Rusak Berat">Rusak Berat</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="fProgres">Progres</label>
+          <select id="fProgres">
+            <option value="">Semua Progres</option>
+            <option value="Belum Ditangani">Belum Ditangani</option>
+            <option value="Sedang Ditangani">Sedang Ditangani</option>
+            <option value="Selesai Ditangani">Selesai Ditangani</option>
+          </select>
+        </div>
+        <button class="filter-reset" id="btnResetFilter">Reset Filter</button>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-head">
+          <h3>Daftar Infrastruktur</h3>
+          <span id="tabelInfo">0 dari 0 data</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Infrastruktur</th>
+                <th>Lokasi</th>
+                <th>Kecamatan</th>
+                <th>Tingkat Kerusakan</th>
+                <th>Progres</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelPublik"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL FOTO KERUSAKAN -->
+  <div id="modalFotoKerusakan" class="modal-foto" style="display: none;">
+    <div class="modal-foto-content">
+      <button type="button" id="tutupModalFoto" class="tutup-modal-foto">
+        &times;
+      </button>
+
+      <h3>Foto Kerusakan Infrastruktur</h3>
+
+      <div id="isiFotoKerusakan" class="isi-foto-kerusakan">
+        <p>Data belum tersedia</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pub-foot">
+    <div class="wrap">
+      <div>
+        <div class="f-agency">
+          <strong>Dinas Pekerjaan Umum dan Penataan Ruang</strong>
+          Kabupaten Aceh Tamiang
+        </div>
+        <div class="f-line" style="margin-top:12px;">
+          Jl. Ir. H. Juanda, Kavling H 3, Komplek Perkantoran,<br>
+          Kec. Karang Baru, Kabupaten Aceh Tamiang,<br>
+          Aceh 24476, Indonesia
+        </div>
+      </div>
+
+      <div>
+        <div class="f-col-title">Hubungi Kami</div>
+        <div class="f-line">
+          Telepon : (0641)-7447014<br>
+          Email: pupr@acehtamiangkab.go.id<br>
+          Jam Layanan: Senin–Jumat, 08.00–16.00 WIB
+        </div>
+      </div>
+
+      <div>
+        <div class="f-col-title">Tautan</div>
+        <div class="f-links">
+          <a href="index.html">Beranda</a>
+          <a href="tentang.html">Tentang</a>
+          <a href="kerusakan.html">Data Kerusakan</a>
+          <a href="../admin/login.html">Login</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap pub-foot-bottom">
+      <div class="f-note">&copy; 2026 Dinas PUPR Kabupaten Aceh Tamiang. Seluruh hak cipta dilindungi.</div>
+      <div class="f-note">Data bersifat informatif dan dapat berubah sesuai perkembangan penanganan di lapangan.</div>
+    </div>
+  </footer>
+
+<script src="../assets/js/public-data.js"></script>
+<script src="../assets/js/public-kerusakan.js"></script>
+</body>
+</html>
